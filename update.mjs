@@ -5,8 +5,15 @@ const hb = new Date().getUTCHours(), b = hb - hb % 2;
 const MODE = process.argv[2] || (b === 4 ? 'daily' : b === 2 || b === 14 ? 'full' : 'quick');
 const LIVE = ['1H','HT','2H','ET','BT','P','LIVE','INT'], DONE = ['FT','AET','PEN','AWD','WO'];
 // أسماء عربية: [نص بالإنجليزي، الاسم بالعربي]
-const AR = [['Real Madrid','ريال مدريد'],['Barcelona','برشلونة'],['Atletico Madrid','أتلتيكو مدريد'],['Manchester City','مانشستر سيتي'],['Manchester United','مانشستر يونايتد'],['Liverpool','ليفربول'],['Arsenal','أرسنال'],['Chelsea','تشيلسي'],['Tottenham','توتنهام'],['Inter','إنتر'],['AC Milan','ميلان'],['Juventus','يوفنتوس'],['Napoli','نابولي'],['Roma','روما'],['Bayern','بايرن ميونخ'],['Paris Saint Germain','باريس سان جيرمان'],['Hilal','الهلال'],['Nassr','النصر'],['Ittihad','الاتحاد'],['Al-Ahli','الأهلي'],['Hussein','الحسين إربد'],['Faisaly','الفيصلي'],['Wehdat','الوحدات'],['Ramtha','الرمثا'],['Jordan','الأردن'],['Iraq','العراق'],['Saudi Arabia','السعودية'],['Qatar','قطر']];
-const ar = n => (AR.find(([e]) => new RegExp('\\b' + e + '\\b').test(n)) || [0, n])[1];
+const AR = [['Real Madrid','ريال مدريد'],['Barcelona','برشلونة'],['Atletico Madrid','أتلتيكو مدريد'],['Manchester City','مانشستر سيتي'],['Manchester United','مانشستر يونايتد'],['Liverpool','ليفربول'],['Arsenal','أرسنال'],['Chelsea','تشيلسي'],['Tottenham','توتنهام'],['Inter','إنتر'],['AC Milan','ميلان'],['Juventus','يوفنتوس'],['Napoli','نابولي'],['Roma','روما'],['Bayern','بايرن ميونخ'],['Paris Saint Germain','باريس سان جيرمان'],['Hilal','الهلال'],['Nassr','النصر'],['Ittihad','الاتحاد'],['Al-Ahli','الأهلي'],['Iraq','العراق'],['Saudi Arabia','السعودية'],['Qatar','قطر']];
+const JO = [['Hussein','الحسين إربد'],['Faisaly','الفيصلي'],['Wehdat|Wihdat','الوحدات'],['Ramtha','الرمثا'],['Al[- ]Salt','السلط'],['Shabab Al[- ]Ordon','شباب الأردن']];
+const BAD = /(\sW$|\bU\d{2}\b|\bII$|Castilla|Atl[eè]tic$|Women|Femenin|Juvenil|\sB$)/;
+const ar = (n, jo) => {
+  if (n === 'Jordan') return 'الأردن';
+  if (/^(Al[- ]?)?Hussein( SC| Irbid)?$/.test(n)) return 'الحسين إربد';
+  if (jo) { const j = JO.find(([e]) => new RegExp(e).test(n)); if (j) return j[1]; }
+  return (AR.find(([e]) => new RegExp('\\b' + e + '\\b').test(n)) || [0, n])[1];
+};
 const FAV = ['الحسين إربد', 'ريال مدريد', 'الأردن'];
 const DERBY = [['ريال مدريد','برشلونة'],['الفيصلي','الوحدات'],['الهلال','النصر'],['الاتحاد','الأهلي'],['إنتر','ميلان'],['مانشستر يونايتد','مانشستر سيتي'],['أرسنال','توتنهام'],['ليفربول','مانشستر يونايتد']];
 let calls = 0;
@@ -38,7 +45,8 @@ const offs = MODE === 'quick' ? [0, 1] : [-2, -1, 0, 1, 2, 3, 4, 5, 6, 7];
 const dates = offs.map(amman), fresh = [];
 for (const d of dates) {
   for (const x of await api(`fixtures?date=${d}&timezone=Asia/Amman`)) {
-    const h = ar(x.teams.home.name), a = ar(x.teams.away.name), k = key(x.league, h, a);
+    if (BAD.test(x.teams.home.name) || BAD.test(x.teams.away.name)) continue;
+    const jo = x.league.country === 'Jordan', h = ar(x.teams.home.name, jo), a = ar(x.teams.away.name, jo), k = key(x.league, h, a);
     if (!k) continue;
     if (k[0] === 'x') D.comps[k] = ['🏆', x.league.name];
     const st = x.fixture.status.short, rd = x.league.round || '';
@@ -57,7 +65,7 @@ if (MODE === 'daily') {
     const r = await api(`standings?league=${lid}&season=${s}`);
     const groups = (r[0] && r[0].league.standings) || [];
     const g = groups.find(g => g.some(t => ar(t.team.name) === 'الأردن')) || groups[0];
-    if (g) D.standings[c] = g.map(t => [ar(t.team.name), t.all.played, t.points]);
+    if (g) D.standings[c] = g.map(t => [ar(t.team.name, c === 'jpl'), t.all.played, t.points]);
     if (['pl','ll','sa','spl'].includes(c)) {
       const sc = await api(`players/topscorers?league=${lid}&season=${s}`);
       if (sc.length) D.scorers[c] = sc.slice(0, 5).map(p => [p.player.name, ar(p.statistics[0].team.name), p.statistics[0].goals.total]);
