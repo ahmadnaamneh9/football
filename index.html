@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>جدول المباريات</title>
+<meta name="claude:search" content="تطبيق عربي لجدول بث مباريات كرة القدم بتوقيت الأردن، مقسّم حسب الأيام والبطولات والفرق. المستخدم يتنقل بين الأيام، يفتح ترتيب كل بطولة، يضع نجوماً على فرقه المفضلة، ويضغط على المباراة ليرى القنوات الناقلة والمعلق. تصميم أخضر بألوان الملعب مع لمسات حمراء.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;600;700&display=swap">
+<style>
+:root{--bg:#EEF2EC;--card:#FFFFFF;--ink:#13261E;--mute:#5E7268;--line:#D5DED7;--pitch:#155C43;--red:#CE1126;--gold:#C9971A;--favbg:#FBECEE;--impbg:#FBF4E2;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0C1F18;--card:#132C22;--ink:#EAF1EC;--mute:#93A89D;--line:#244538;--pitch:#3FAF7F;--red:#FF5A6B;--gold:#F0C24B;--favbg:#3A1A20;--impbg:#33301A}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0C1F18;--card:#132C22;--ink:#EAF1EC;--mute:#93A89D;--line:#244538;--pitch:#3FAF7F;--red:#FF5A6B;--gold:#F0C24B;--favbg:#3A1A20;--impbg:#33301A}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Readex Pro",Tahoma,"Segoe UI",sans-serif;font-size:15px}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+button:focus-visible{outline:2px solid var(--pitch);outline-offset:2px}
+header{background:var(--pitch);color:#fff;padding:14px 16px 0}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:8px;max-width:720px;margin:auto}
+h1{font-size:20px;margin:0}
+.rf{background:rgba(255,255,255,.15);border-radius:20px;padding:6px 12px;font-size:13px;color:#fff}
+.upd{font-size:12px;opacity:.8;max-width:720px;margin:4px auto 0}
+nav{display:flex;gap:4px;max-width:720px;margin:10px auto 0}
+nav button{color:#fff;padding:10px 14px;border-bottom:3px solid transparent;opacity:.75}
+nav button.on{border-color:#fff;opacity:1;font-weight:700}
+main{max-width:720px;margin:auto;padding:12px}
+.note{font-size:12px;color:var(--mute);background:var(--card);border:1px dashed var(--line);border-radius:8px;padding:8px 10px;margin-bottom:10px}
+.days{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px}
+.day{flex:0 0 auto;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 12px;text-align:center;line-height:1.3}
+.day small{display:block;color:var(--mute);font-size:11px}
+.day.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.day.on small{color:inherit}
+.tg{display:flex;gap:6px;margin:8px 0}
+.chip{border:1px solid var(--line);border-radius:16px;padding:4px 12px;font-size:13px;background:var(--card)}
+.chip.on{background:var(--pitch);color:#fff;border-color:var(--pitch)}
+h2{font-size:14px;color:var(--mute);margin:16px 0 6px;font-weight:600}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;cursor:pointer}
+.card.fav{background:var(--favbg);border-color:var(--red);border-inline-start:5px solid var(--red)}
+.card.imp{background:var(--impbg);border-inline-start:5px solid var(--gold)}
+.top{display:flex;gap:6px;flex-wrap:wrap;font-size:12px;color:var(--mute);align-items:center}
+.tag{border-radius:6px;padding:1px 6px;background:var(--red);color:#fff;font-size:11px}
+.tag.w{background:var(--gold);color:#000}
+.row{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;margin:8px 0}
+.tm{font-weight:600;text-align:start;padding:4px 0}
+.row .tm:last-child{text-align:end}
+.mid{text-align:center;min-width:70px}
+.mid b{display:block;font-size:18px}
+.mid small{color:var(--mute);font-size:11px}
+.bot{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--mute);flex-wrap:wrap}
+.bot .na{opacity:.7}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.cp{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;text-align:start;font-weight:600}
+.back{color:var(--pitch);font-weight:600;padding:4px 0}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:12px;overflow:hidden;font-size:13px}
+th,td{padding:8px;text-align:center;border-bottom:1px solid var(--line)}
+th{color:var(--mute);font-weight:600}
+td.n{text-align:start}
+tr.sf td{background:var(--favbg)}tr.si td{background:var(--impbg)}
+.th{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px 0}
+.th h3{margin:0;font-size:20px}
+.star{border:1px solid var(--line);border-radius:16px;padding:6px 12px;background:var(--card);font-size:13px}
+.empty{color:var(--mute);text-align:center;padding:24px}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:flex-end;justify-content:center;z-index:20}
+.ov.on{display:flex}
+.sh{background:var(--card);width:100%;max-width:560px;border-radius:16px 16px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px));max-height:85vh;overflow:auto}
+.sh h4{margin:14px 0 4px;font-size:13px;color:var(--mute)}
+.sh ul{margin:0;padding-inline-start:18px}
+.x{float:left;font-size:20px;padding:0 6px}
+.hero{text-align:center;padding:8px 0 4px}.hero .tms{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;font-weight:700;font-size:16px}.hero b{font-size:24px}
+.det{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:13px;margin-top:6px}.det span:nth-child(odd){color:var(--mute)}
+.fr{display:flex;align-items:center;gap:4px;margin:4px 0;font-size:13px}.fr b{min-width:110px;font-weight:600}
+.fm{width:22px;height:22px;border-radius:50%;display:inline-grid;place-items:center;font-size:11px;color:#fff}.fm.W{background:#2E9E5B}.fm.D{background:#8A948F}.fm.L{background:var(--red)}
+.chl{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px}
+.pay{font-size:11px;border-radius:6px;padding:2px 8px}.pay.f{background:#2E9E5B;color:#fff}.pay.e{background:var(--line);color:var(--ink)}
+.flag{font-size:16px}
+.cn{color:var(--pitch);font-weight:600;padding:2px 0;text-decoration:underline;text-underline-offset:3px;font-size:inherit}
+h2 .cn{font-size:14px}
+.srch{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;margin-bottom:8px}
+.sug .tm{display:block;width:100%;padding:8px 12px;background:var(--card);border-bottom:1px solid var(--line)}
+.ac.cn{display:block;width:100%;background:var(--red);color:#fff;text-decoration:none;border-radius:12px;padding:12px;text-align:start;margin-bottom:10px}
+.live{color:var(--red);font-weight:700}
+.btn{border:1px solid var(--line);border-radius:8px;padding:6px 10px;background:var(--bg);font-size:13px;margin:0 0 6px 6px}
+.toast{position:fixed;bottom:calc(16px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:13px;display:none;z-index:30;max-width:90%}
+</style>
+</head>
+<body>
+<header>
+<div class="hd"><h1>⚽ جدول المباريات</h1><button class="rf" id="rf">🔄 تحديث</button></div>
+<div class="upd" id="upd"></div>
+<nav><button data-v="days" class="on">المباريات</button><button data-v="comps">البطولات</button></nav>
+</header>
+<main id="app"></main>
+<div class="ov" id="ov"><div class="sh" id="sh"></div></div>
+<div class="toast" id="toast"></div>
+<script>
+let C={nt:['🇯🇴','منتخب النشامى'],jpl:['🇯🇴','الدوري الأردني'],jcup:['🇯🇴','كأس الأردن'],cl:['🇪🇺','دوري أبطال أوروبا'],uel:['🇪🇺','الدوري الأوروبي'],pl:['🏴󠁧󠁢󠁥󠁮󠁧󠁿','الدوري الإنجليزي'],ll:['🇪🇸','الدوري الإسباني'],sa:['🇮🇹','الدوري الإيطالي'],spl:['🇸🇦','الدوري السعودي'],ac:['🌏','كأس آسيا 2027']};
+const R={mena:'🌍 الشرق الأوسط وشمال أفريقيا',uk:'🇬🇧 بريطانيا',eu:'🇪🇺 أوروبا',us:'🇺🇸 أمريكا'};
+const CH={nt:{mena:[['الأردن الرياضية',1],['قناة المملكة',1]]},jpl:{mena:[['الأردن الرياضية',1]]},jcup:{mena:[['الأردن الرياضية',1]]},cl:{mena:[['beIN SPORTS 1',0],['beIN SPORTS 4K',0]],uk:[['TNT Sports',0],['Amazon Prime Video',0]],eu:[['Canal+',0],['Sky Italia',0]],us:[['Paramount+',0],['CBS',1]]},uel:{mena:[['beIN SPORTS 2',0]],uk:[['TNT Sports',0]],eu:[['RTL+',0]],us:[['Paramount+',0]]},pl:{mena:[['beIN SPORTS 2',0]],uk:[['Sky Sports',0],['TNT Sports',0]],eu:[['Canal+',0]],us:[['NBC',1],['Peacock',0]]},ll:{mena:[['beIN SPORTS 3',0]],uk:[['Premier Sports',0]],eu:[['Movistar+',0],['DAZN',0]],us:[['ESPN+',0]]},sa:{mena:[['beIN SPORTS 5',0]],uk:[['TNT Sports',0]],eu:[['DAZN',0],['Sky Italia',0]],us:[['Paramount+',0]]},spl:{mena:[['ثمانية',0],['SSC',0]],uk:[['DAZN',0]],us:[['Fox Sports',1]]}};
+const chOf=c=>CH[c]||{mena:[['القناة غير محددة',0]]};
+const byId=id=>F.find(f=>String(f.id)===String(id));
+const STD={'ريال مدريد':'سانتياغو برنابيو','الحسين إربد':'ستاد الحسن، إربد','الفيصلي':'ستاد عمّان الدولي','الأردن':'ستاد عمّان الدولي','برشلونة':'كامب نو','أرسنال':'ملعب الإمارات','ليفربول':'أنفيلد','الهلال':'المملكة أرينا','إنتر':'سان سيرو','الاتحاد':'ملعب الإنماء','نابولي':'ملعب مارادونا','روما':'الأولمبيكو','مانشستر يونايتد':'أولد ترافورد','النصر':'الأول بارك'};
+const REF=['أدهم مخادمة','أنتوني تايلور','خيسوس خيل مانزانو','ماوريتسيو مارياني','محمد الهويش'];
+function form(t){return F.filter(f=>f.done&&(f.h===t||f.a===t)).sort((x,y)=>y.o-x.o||y.t.localeCompare(x.t)).slice(0,5).map(f=>{const m=f.h===t?f.sh:f.sa,o=f.h===t?f.sa:f.sh;return m>o?'W':m<o?'L':'D'})}
+const FL={W:'ف',D:'ت',L:'خ'};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const OVK='cm';let OV={};try{OV=JSON.parse(localStorage.getItem(OVK))||{}}catch(e){}
+const cmOf=f=>OV[f.id]||f.cm;
+const ACD=new Date('2027-01-07T00:00:00+03:00');
+let SC={};
+function scor(c){if(!SC[c])return '';return '<h2>⚽ الهدافين</h2><div class="tw"><table><tr><th>#</th><th class="n">اللاعب</th><th class="n">الفريق</th><th>أهداف</th></tr>'+SC[c].map((p,i)=>`<tr><td>${i+1}</td><td class="n">${p[0]}</td><td class="n"><button class="tm" data-t="${p[1]}">${star(p[1])}${p[1]}</button></td><td>${p[2]}</td></tr>`).join('')+'</table></div>'}
+const ALL=()=>[...new Set([...F.flatMap(f=>[f.h,f.a]),...Object.values(T).flat().map(r=>r[0])])];
+const cms=()=>[...new Set(F.map(cmOf).filter(Boolean))];
+function topBar(){const d=Math.ceil((ACD-Date.now())/864e5),live=F.filter(f=>f.min);
+return `<input class="srch" id="q" placeholder="🔍 ابحث عن فريق" autocomplete="off"><div class="sug" id="sug"></div><select class="srch" id="cmf"><option value="">🎙️ مباريات معلق معيّن</option>${cms().map(n=>`<option>${esc(n)}</option>`).join('')}</select>`+(d>0?`<button class="ac cn" data-c="ac">🇯🇴 كأس آسيا 2027 في السعودية: باقي ${d} يوم على الانطلاق</button>`:'')+(live.length?'<h2>🔴 مباشر الآن</h2>'+list(live):'')}
+function vCm(){const g=F.filter(f=>cmOf(f)===st.cmn);return `<button class="back" data-v="days">→ رجوع</button><div class="th"><h3>🎙️ ${esc(st.cmn)}</h3></div><h2>المباريات القادمة</h2>${list(g.filter(f=>f.o>=0).sort((x,y)=>x.o-y.o||x.t.localeCompare(y.t)))}<h2>آخر المباريات</h2>${list(g.filter(f=>f.o<0).sort((x,y)=>y.o-x.o))}`}
+let DL=null;if(window.claude&&window.claude.use)window.claude.use('downloads').then(d=>{DL=d}).catch(()=>{});
+function saveIcs(f){const iso=dt(f.o).toLocaleDateString('en-CA',{timeZone:'Asia/Amman'}),s=new Date(`${iso}T${f.t}:00+03:00`),e=new Date(+s+2*36e5),u=x=>x.toISOString().replace(/[-:]/g,'').slice(0,15)+'Z';
+const txt=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//matches//AR','BEGIN:VEVENT','UID:m'+f.id+'-'+iso+'@matches','DTSTAMP:'+u(new Date()),'DTSTART:'+u(s),'DTEND:'+u(e),'SUMMARY:'+f.h+' × '+f.a,'DESCRIPTION:'+C[f.c][1]+' - '+chOf(f.c).mena[0][0],'BEGIN:VALARM','TRIGGER:-PT15M','ACTION:DISPLAY','DESCRIPTION:'+f.h+' × '+f.a,'END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+if(!DL){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/calendar'}));a.download='match-'+iso+'.ics';a.click();toast('افتح الملف المحفوظ لينضاف للتقويم.');return}
+DL.save({filename:'match-'+iso+'.ics',data:txt}).then(()=>toast('افتح الملف المحفوظ لينضاف للتقويم مع تذكير قبل ربع ساعة.')).catch(()=>toast('ما انحفظ الملف.'))}
+const pay=f=>f?'<span class="pay f">مفتوحة</span>':'<span class="pay e">مشفّرة</span>';
+let T={};
+let F=[],DATA=null;
+let S=null;try{S=JSON.parse(localStorage.getItem('stars'))}catch(e){}
+if(!S||!Array.isArray(S.fav)||!Array.isArray(S.imp))S={fav:['الحسين إربد','ريال مدريد','الأردن'],imp:['النصر','الهلال','الأهلي','الاتحاد']};
+function save(){try{localStorage.setItem('stars',JSON.stringify(S))}catch(e){}}
+const lv=t=>S.fav.includes(t)?2:S.imp.includes(t)?1:0;
+const mlv=f=>Math.max(lv(f.h),lv(f.a));
+const st={v:'days',d:0,mine:false,c:null,t:null};
+const $=id=>document.getElementById(id);
+const dt=o=>new Date(Date.now()+o*864e5);
+const fd=(o,opt)=>dt(o).toLocaleDateString('ar-JO',Object.assign({timeZone:'Asia/Amman'},opt));
+function dn(o){return o===0?'اليوم':o===1?'بكرا':o===-1?'أمس':fd(o,{weekday:'long'})}
+function tm(s){let[h,m]=s.split(':').map(Number);const p=h>=12?'م':'ص';h=h%12||12;return h+':'+String(m).padStart(2,'0')+' '+p}
+const sort=a=>a.slice().sort((x,y)=>(mlv(y)-mlv(x))||x.t.localeCompare(y.t));
+function star(t){const l=lv(t);return l===2?'⭐ ':l===1?'☆ ':''}
+function card(f){const l=mlv(f),big=f.big||(lv(f.h)>0&&lv(f.a)>0),past=f.done;
+const clash=l>0&&F.some(g=>g!==f&&g.o===f.o&&g.t===f.t&&mlv(g)>0);
+return `<div class="card ${l===2?'fav':l===1?'imp':''}" data-m="${f.id}" role="button" tabindex="0"><div class="top"><button class="cn" data-c="${f.c}"><span class="flag">${C[f.c][0]}</span> ${C[f.c][1]}</button>${big?'<span class="tag">🔥 قمة</span>':''}${clash?'<span class="tag w">⚠️ تضارب توقيت</span>':''}</div><div class="row"><button class="tm" data-t="${f.h}">${star(f.h)}${f.h}</button><div class="mid">${f.min?`<b>${f.sh} - ${f.sa}</b><small class="live">🔴 مباشر ${f.min}'</small>`:past?`<b>${f.sh} - ${f.sa}</b><small>انتهت</small>`:`<b>${tm(f.t)}</b><small>${dn(f.o)}</small>`}</div><button class="tm" data-t="${f.a}">${f.a} ${star(f.a).trim()}</button></div><div class="bot"><span>📺 ${chOf(f.c).mena[0][0]}${chOf(f.c).mena[0][1]?' (مفتوحة)':''}</span><span class="${cmOf(f)?'':'na'}">🎙️ ${cmOf(f)?esc(cmOf(f)):'المعلق لم يُعلن بعد'}</span></div></div>`}
+const list=a=>a.length?a.map(card).join(''):'<div class="empty">لا توجد مباريات</div>';
+function vDays(){let h='<div class="note">كل المواعيد بتوقيت الأردن.</div>'+topBar()+'<div class="days">';
+for(let o=-2;o<=6;o++)h+=`<button class="day ${o===st.d?'on':''}" data-d="${o}">${dn(o)}<small>${fd(o,{day:'numeric',month:'numeric'})}</small></button>`;
+h+=`</div><div class="tg"><button class="chip ${st.mine?'':'on'}" data-mine="0">كل المباريات</button><button class="chip ${st.mine?'on':''}" data-mine="1">⭐ مبارياتي</button></div>`;
+const day=sort(F.filter(f=>f.o===st.d)),mine=day.filter(f=>mlv(f)>0),rest=day.filter(f=>mlv(f)===0);
+if(mine.length)h+='<h2>⭐ فرقي والفرق المميزة</h2>'+list(mine);
+if(!st.mine)Object.keys(C).forEach(c=>{const g=rest.filter(f=>f.c===c);if(g.length)h+=`<h2><button class="cn" data-c="${c}"><span class="flag">${C[c][0]}</span> ${C[c][1]}</button></h2>`+list(g)});
+if(st.mine&&!mine.length||!day.length)h+='<div class="empty">ما في مباريات بهاليوم</div>';return h}
+function vComps(){return '<div class="grid">'+Object.keys(C).map(c=>`<button class="cp" data-c="${c}">${C[c][0]}<br>${C[c][1]}</button>`).join('')+'</div>'}
+function table(c){const t=T[c];if(!t)return '<div class="note">بطولة بنظام خروج المغلوب، ما في جدول ترتيب.</div>';
+return '<div class="tw"><table><tr><th>#</th><th class="n">الفريق</th><th>لعب</th><th>نقاط</th></tr>'+t.map(([n,pl,pt],i)=>`<tr class="${lv(n)===2?'sf':lv(n)===1?'si':''}"><td>${i+1}</td><td class="n"><button class="tm" data-t="${n}">${star(n)}${n}</button></td><td>${pl}</td><td>${pt}</td></tr>`).join('')+'</table></div>'}
+function vComp(){const c=st.c,g=F.filter(f=>f.c===c);
+return `<button class="back" data-v="${st.from||'comps'}">→ رجوع</button><div class="th"><h3>${C[c][0]} ${C[c][1]}</h3></div><h2>الترتيب</h2>${table(c)}${scor(c)}<h2>المباريات القادمة</h2>${list(sort(g.filter(f=>f.o>=0)).sort((x,y)=>x.o-y.o))}<h2>آخر النتائج</h2>${list(g.filter(f=>f.o<0).sort((x,y)=>y.o-x.o))}`}
+function vTeam(){const t=st.t,l=lv(t),g=F.filter(f=>f.h===t||f.a===t);
+const lab=l===2?'⭐ من فرقي':l===1?'☆ فريق مميز':'أضف نجمة';
+return `<button class="back" data-v="${st.c?'comp':'days'}">→ رجوع</button><div class="th"><h3>${t}</h3><button class="star" id="sb">${lab}</button></div><div class="note">اضغط على الزر للتبديل بين: فريقي ⭐، فريق مميز ☆، بدون نجمة.</div><h2>المباريات القادمة</h2>${list(g.filter(f=>f.o>=0).sort((x,y)=>x.o-y.o))}<h2>آخر النتائج</h2>${list(g.filter(f=>f.o<0).sort((x,y)=>y.o-x.o))}`}
+function render(){$('app').innerHTML=st.v==='days'?vDays():st.v==='cm'?vCm():st.v==='comps'?vComps():st.v==='comp'?vComp():vTeam();
+document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===(['team','days','cm'].includes(st.v)?'days':'comps')))}
+function modal(f){const ch=chOf(f.c);
+let h=`<button class="x" id="cl" aria-label="إغلاق">✕</button><div class="top"><button class="cn" data-c="${f.c}"><span class="flag">${C[f.c][0]}</span> ${C[f.c][1]}</button></div><div class="hero"><div class="tms"><span>${star(f.h)}${f.h}</span><b>${f.done||f.min?f.sh+' - '+f.sa:tm(f.t)}</b><span>${f.a} ${star(f.a).trim()}</span></div><small style="color:var(--mute)">${f.done?'انتهت':dn(f.o)+'، بتوقيت الأردن'}</small></div>`;
+h+=`<h4>📋 تفاصيل المباراة</h4><div class="det"><span>الموعد</span><span>${dn(f.o)} ${fd(f.o,{day:'numeric',month:'long'})}، ${tm(f.t)}</span><span>المرحلة</span><span>${esc(f.rd||'')}</span><span>الملعب</span><span>${esc(f.ven||'غير معلن')}</span><span>الحكم</span><span>${esc(f.ref||'غير معلن')}</span></div>`;
+h+=`<h4>📈 آخر 5 مباريات</h4>`+[f.h,f.a].map(t=>`<div class="fr"><b>${t}</b>${form(t).map(r=>`<span class="fm ${r}">${FL[r]}</span>`).join('')}</div>`).join('');
+h+=`<h4>🎙️ المعلق العربي</h4><div id="cmv" style="margin-bottom:6px">${cmOf(f)?esc(cmOf(f)):'لم يُعلن بعد'}</div><input class="srch" id="cmi" placeholder="اكتب اسم المعلق لما ينعلن" value="${esc(OV[f.id]||'')}"><button class="btn" id="cms" data-m="${f.id}">✏️ حفظ المعلق</button>${f.o>=0&&!f.min?`<button class="btn" id="ics" data-m="${f.id}">📅 أضف للتقويم</button>`:''}`;
+Object.keys(R).forEach(r=>{if(ch[r])h+=`<h4>📺 ${R[r]}</h4>${ch[r].map(x=>`<div class="chl"><span>${x[0]}</span>${pay(x[1])}</div>`).join('')}`});
+$('sh').innerHTML=h;$('ov').classList.add('on')}
+function toast(m){const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(toast.k);toast.k=setTimeout(()=>t.style.display='none',3500)}
+function stamp(){$('upd').textContent='آخر تحديث للبيانات: '+new Date(DATA&&DATA.updated||Date.now()).toLocaleString('ar-JO',{timeZone:'Asia/Amman',weekday:'long',hour:'numeric',minute:'2-digit'})}
+document.addEventListener('input',e=>{if(e.target.id!=='q')return;const v=e.target.value.trim();$('sug').innerHTML=v?(ALL().filter(t=>t.includes(v)).slice(0,6).map(t=>`<button class="tm" data-t="${t}">${star(t)}${t}</button>`).join('')||'<div class="empty">ما في فريق بهالاسم</div>'):''});
+document.addEventListener('change',e=>{if(e.target.id==='cmf'&&e.target.value){st.cmn=e.target.value;st.v='cm';render();scrollTo(0,0)}});
+document.addEventListener('click',e=>{const q=s=>e.target.closest(s);let x;
+if(x=q('#cms')){const id=x.dataset.m,v=$('cmi').value.trim();if(v)OV[id]=v;else delete OV[id];try{localStorage.setItem(OVK,JSON.stringify(OV))}catch(er){}$('cmv').textContent=cmOf(byId(id))||'لم يُعلن بعد';render();toast('تم حفظ المعلق');return}
+if(x=q('#ics')){saveIcs(byId(x.dataset.m));return}
+if(q('#cl')||e.target===$('ov')){$('ov').classList.remove('on');return}
+if(x=q('#sb')){const t=st.t,l=lv(t);S.fav=S.fav.filter(n=>n!==t);S.imp=S.imp.filter(n=>n!==t);if(l===0)S.fav.push(t);else if(l===2)S.imp.push(t);save();render();return}
+if(x=q('.cn')){$('ov').classList.remove('on');if(st.v!=='comp')st.from=st.v==='team'?'days':st.v;st.c=x.dataset.c;st.v='comp';render();scrollTo(0,0);return}
+if(x=q('.tm')){if(x.closest('.sh'))return;st.t=x.dataset.t;st.v='team';render();scrollTo(0,0);return}
+if(x=q('.card')){modal(byId(x.dataset.m));return}
+if(x=q('.day')){st.d=+x.dataset.d;render();return}
+if(x=q('[data-mine]')){st.mine=x.dataset.mine==='1';render();return}
+if(x=q('.cp')){st.from='comps';st.c=x.dataset.c;st.v='comp';render();scrollTo(0,0);return}
+if(x=q('[data-v]')){st.v=x.dataset.v;if(st.v!=='comp'&&st.v!=='team')st.c=null;render();scrollTo(0,0);return}
+if(q('#rf')){refresh()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('ov').classList.remove('on');const c=e.target.closest&&e.target.closest('.card');if(c&&e.key==='Enter'&&!e.target.closest('.tm'))modal(byId(c.dataset.m))});
+const amToday=()=>new Date(Date.now()+3*36e5).toISOString().slice(0,10);
+function load(d){DATA=d;Object.assign(C,d.comps||{});T=d.standings||{};SC=d.scorers||{};const td=Date.parse(amToday());F=(d.fixtures||[]).map(f=>Object.assign(f,{o:Math.round((Date.parse(f.date)-td)/864e5)}));stamp();render()}
+function getData(){return fetch('data.json?v='+Date.now()).then(r=>{if(!r.ok)throw 0;return r.json()}).then(load)}
+async function refresh(){toast('جاري التحديث…');try{await getData()}catch(e){toast('تعذر تحميل البيانات');return}
+let k='';try{k=localStorage.getItem('apikey')||''}catch(e){}
+if(!k){k=(prompt('للنتائج المباشرة الفورية الصق مفتاح API-Football (بينحفظ على جهازك فقط):')||'').trim();if(k)try{localStorage.setItem('apikey',k)}catch(e){}}
+if(!k){toast('تم تحديث البيانات');return}
+try{const r=await fetch('https://v3.football.api-sports.io/fixtures?live=all&timezone=Asia/Amman',{headers:{'x-apisports-key':k}});const j=await r.json();const ids=new Set();
+(j.response||[]).forEach(x=>{const f=byId(x.fixture.id);if(f){ids.add(f.id);f.sh=x.goals.home;f.sa=x.goals.away;f.min=String(x.fixture.status.elapsed||'')}});
+F.forEach(f=>{if(f.min&&!ids.has(f.id)){f.min='';f.done=true}});render();toast('تم التحديث مع النتائج المباشرة')}catch(e){toast('تم تحديث البيانات، والنتائج المباشرة ما اشتغلت')}}
+getData().catch(()=>{$('app').innerHTML='<div class="empty">ما في بيانات لسا. شغّل التحديث من تبويب Actions بـ GitHub أول مرة.</div>'});
+setInterval(()=>getData().catch(()=>{}),15*60e3);
+</script>
+</body>
+</html>
